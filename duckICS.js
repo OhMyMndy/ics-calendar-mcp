@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import fs from "node:fs";
 import duckdb from "@duckdb/node-api";
 import ical from "node-ical";
@@ -7,28 +8,28 @@ import { Command } from 'commander';
 const program = new Command();
 
 program
-  .requiredOption('-i, --input <file>', 'input file')
-  .requiredOption('-o, --output <file>', 'input file')
-  .parse(process.argv);
+    .requiredOption('-i, --input <file>', 'input file')
+    .requiredOption('-o, --output <file>', 'input file')
+    .parse(process.argv);
 
 const options = program.opts();
 
 if (options.input) {
-  const inputFile = options.input;
+    const inputFile = options.input;
 
-  // Validate that the file exists
-  fs.access(inputFile, fs.constants.F_OK, (err) => {
-    if (err) {
-      console.error(`File not found: ${inputFile}`);
-      process.exit(1);
-    } else {
-      console.log(`File exists: ${inputFile}`);
-      // Insert further processing of the file here
-    }
-  });
+    // Validate that the file exists
+    fs.access(inputFile, fs.constants.F_OK, (err) => {
+        if (err) {
+            console.error(`File not found: ${inputFile}`);
+            process.exit(1);
+        } else {
+            console.log(`File exists: ${inputFile}`);
+            // Insert further processing of the file here
+        }
+    });
 } else {
-  console.error('No input file specified. Use -i option to specify the file.');
-  process.exit(1);
+    console.error('No input file specified. Use -i option to specify the file.');
+    process.exit(1);
 }
 
 console.log(options)
